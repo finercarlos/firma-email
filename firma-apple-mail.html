@@ -2,11 +2,18 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <title>Firma</title>
 </head>
 <body>
+<div id="barra" style="font:15px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+<label for="tel">Tel&eacute;fono</label>
+<input id="tel" type="tel" autocomplete="tel" placeholder="Con el prefijo del pa&iacute;s" style="font:inherit;padding:8px 10px;width:210px;max-width:100%;">
+<button type="button" id="copiar" style="font:inherit;padding:8px 14px;">Copiar c&oacute;digo</button>
+<span id="aviso" role="status"></span>
+</div>
 <style>
 .card{background-color:#ffffff;background-image:linear-gradient(105deg,#fde9dc 0%,#fdf3ea 14%,#ffffff 38%);box-shadow:0 18px 40px rgba(60,60,90,.12);color:#1d1d1f !important;}
 .gl{background-color:#ffffff;box-shadow:0 6px 16px rgba(60,60,90,.10);}
@@ -16,7 +23,7 @@
 .lk{color:#a1a1a6 !important;}
 }
 </style>
-<table cellpadding="0" cellspacing="0" border="0" class="card" style="border-collapse:separate;border:1px solid rgba(142,142,147,.45);border-radius:24px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;color:inherit;"><tr>
+<table id="firma" cellpadding="0" cellspacing="0" border="0" class="card" style="border-collapse:separate;border:1px solid rgba(142,142,147,.45);border-radius:24px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;color:inherit;"><tr>
 <td valign="middle" align="center" style="padding:22px 18px 22px 24px;text-align:center;">
 <a href="https://www.linkedin.com/in/finercarlos/" target="_blank" style="text-decoration:none;"><img src="https://raw.githubusercontent.com/finercarlos/firma-email/main/foto-linkedin-v5.png" width="120" height="132" alt="Carlos Caballero - LinkedIn" style="border:0;display:block;margin:0 auto;"></a>
 <div style="font-size:22px;font-weight:700;line-height:1.12;letter-spacing:-.5px;margin-top:16px;text-align:center;">Carlos Caballero<br>Panadero</div></td>
@@ -28,9 +35,22 @@
 </table><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin-top:14px;color:inherit;">
 <tr><td align="center" class="gl" style="border:1px solid rgba(142,142,147,.45);border-radius:16px;padding:9px 14px;font-size:13px;white-space:nowrap;">&#128233;&nbsp; <span class="lk" style="color:#737378;">carlos.caballeropanadero@gmail.com</span></td></tr>
 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
-<tr><td align="center" class="gl" style="border:1px solid rgba(142,142,147,.45);border-radius:16px;padding:9px 14px;font-size:13px;white-space:nowrap;">&#128242;&nbsp; <a href="tel:+34608544136" class="lk" style="color:#737378;text-decoration:none;"><span class="lk" style="color:#737378;text-decoration:none;">+34 608 54 41 36</span></a></td></tr>
+<tr><td align="center" class="gl" style="border:1px solid rgba(142,142,147,.45);border-radius:16px;padding:9px 14px;font-size:13px;white-space:nowrap;">&#128242;&nbsp; <a data-tel href="tel:TELEFONO" class="lk" style="color:#737378;text-decoration:none;"><span class="lk" style="color:#737378;text-decoration:none;">TELEFONO</span></a></td></tr>
 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
 <tr><td align="center" class="gl" style="border:1px solid rgba(142,142,147,.45);border-radius:16px;padding:9px 14px;font-size:13px;white-space:nowrap;">&#127760;&nbsp; <a href="https://finercarlos.github.io/portfolio/" class="lk" style="color:#737378;text-decoration:none;"><span class="lk" style="color:#737378;text-decoration:none;">Portfolio</span></a></td></tr>
 </table></td></tr></table>
+<script>
+/* El teléfono no está en el repositorio: se escribe aquí y solo se usa al copiar. No se guarda ni se envía. */
+(function(){
+var tel=document.getElementById('tel'),aviso=document.getElementById('aviso'),links=document.querySelectorAll('a[data-tel]');
+function pon(){var v=tel.value.trim(),n=v.replace(/[^\d+]/g,'');links.forEach(function(a){a.href='tel:'+(n||'TELEFONO');a.firstElementChild.textContent=v||'TELEFONO'});aviso.textContent='';return n.replace('+','').length>=9}
+tel.addEventListener('input',pon);
+document.getElementById('copiar').addEventListener('click',function(){
+if(!pon()){aviso.textContent='Escribe antes el teléfono completo.';tel.focus();return}
+var t=document.createElement('textarea');t.value=document.querySelector('style').outerHTML+'\n'+document.getElementById('firma').outerHTML.replace(' id="firma"','');document.body.appendChild(t);t.select();
+aviso.textContent=document.execCommand('copy')?'Código copiado. Pégalo en el archivo .mailsignature.':'No se ha podido copiar.';t.remove();
+});
+})();
+</script>
 </body>
 </html>
